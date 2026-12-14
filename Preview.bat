@@ -1,0 +1,3 @@
+npx astro preview
+
+pause

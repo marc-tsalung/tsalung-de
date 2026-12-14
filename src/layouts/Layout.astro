@@ -1,0 +1,83 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '../styles/seite.css';
+import { pfad, seiten, inhalt, wissen, type Sprache } from '../lib/seiten';
+interface Props { title: string; description?: string; key_: string; sp: Sprache; og?: string; offen?: boolean; faq?: object[] }
+const { title, description, key_, sp, og, offen = false, faq } = Astro.props;
+const T = {
+  de: { leiste: 'Kurse ab 1. Februar 2027', logo: 'Logo: Flamme', start: 'Start', kurse: 'Kurse', ueber: 'Über mich', fragen: 'Fragen', wissen: 'Wissen auf tantrayana.de ↗', knopf: 'Vorgespräch anfragen', menue: 'Menü', fuss: 'Wissen zum tibetischen Buddhismus:', zum: 'Zum Inhalt springen', impr: 'Impressum', daten: 'Datenschutz' },
+  en: { leiste: 'Classes from February 1, 2027', logo: 'Logo: flame', start: 'Home', kurse: 'Classes', ueber: 'About me', fragen: 'Questions', wissen: 'Buddhism on tantrayana.de ↗', knopf: 'Get in touch', menue: 'Menu', fuss: 'Understanding Tibetan Buddhism:', zum: 'Skip to content', impr: 'Imprint', daten: 'Privacy Policy' },
+}[sp];
+const andere: Sprache = sp === 'de' ? 'en' : 'de';
+const seite = seiten.find(s => s.key === key_);
+// Rechtstexte und 404 haben kein englisches Gegenstück: der Umschalter führt dort zur Startseite der anderen Sprache.
+const gegen = seite && seite.en !== null ? pfad(key_, andere) : pfad('start', andere);
+const wechsel = andere === 'en' ? 'English' : 'Deutsch';
+const site = Astro.site!;
+const abs = (p: string) => new URL(p, site).href;
+const url = abs(Astro.url.pathname);
+const paar = seite && seite.en !== null && !!inhalt(key_, 'en') && !!inhalt(key_, 'de');
+const name = sp === 'en' ? 'Marc Kessler' : 'Marc Keßler';
+const kontakt = seite && seite.en !== null && !offen ? '#kontakt' : pfad('start', sp) + '#kontakt';
+const menue = [
+  ...(key_ === 'start' ? [] : [{ t: T.start, h: pfad('start', sp), hier: false }]),
+  { t: 'Tsa Lung', h: pfad('tsalung', sp), hier: key_ === 'tsalung' },
+  { t: 'Tog Chöd', h: pfad('togchoed', sp), hier: key_ === 'togchoed' },
+  { t: T.kurse, h: pfad('kurse', sp), hier: key_ === 'kurse' },
+  { t: T.ueber, h: pfad('ueber', sp), hier: key_ === 'ueber' },
+];
+const ort = { '@type': 'LocalBusiness', '@id': abs('/#marc'), name: `Tsa Lung & Tog Chöd – ${name}`, url: abs('/'), email: 'marc@tsalung.de',
+  address: { '@type': 'PostalAddress', streetAddress: 'Schlierer Str. 7', postalCode: '88289', addressLocality: 'Waldburg', addressRegion: 'Baden-Württemberg', addressCountry: 'DE' },
+  areaServed: (sp === 'de' ? ['Ravensburg', 'Bodensee', 'Allgäu'] : ['Ravensburg', 'Lake Constance', 'Allgäu']),
+  founder: { '@type': 'Person', name, url: abs(pfad('ueber', sp)) } };
+const ld = key_ === 'start' ? { '@context': 'https://schema.org', ...ort, description, ...(og && { image: abs(og) }) }
+  : faq?.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: sp, url, mainEntity: faq } : null;
+---
+<!doctype html>
+<html lang={sp}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+{offen || !seite ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+{paar && <><link rel="alternate" hreflang="de" href={abs(pfad(key_, 'de'))}><link rel="alternate" hreflang="en" href={abs(pfad(key_, 'en'))}><link rel="alternate" hreflang="x-default" href={abs(pfad(key_, 'de'))}></>}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" href="/sitemap-index.xml">
+<meta name="theme-color" content="#111214">
+<meta property="og:site_name" content="Tsa Lung · Tog Chöd">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+{description && <meta property="og:description" content={description}>}
+<meta property="og:url" content={url}>
+<meta property="og:locale" content={sp === 'de' ? 'de_DE' : 'en_US'}>
+{og && <><meta property="og:image" content={abs(og)}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></>}
+{ld && <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+</head>
+<body id="top">
+<a class="sprung" href="#haupt">{T.zum}</a>
+<a class="leiste" href={kontakt}>{T.leiste}</a>
+<header class="kopf">
+<a class="marke" href={pfad('start', sp)}><img src="/logo.svg" alt={T.logo} width="24" height="52"><span class="big">Tsa Lung · Tog Chöd</span></a>
+<div class="kopf-re">
+<details class="menue">
+<summary aria-label={T.menue}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+<nav class="nav" aria-label={T.menue}>{menue.map(m => <a href={m.h} class:list={{ hier: m.hier }}>{m.t}</a>)}<a class="extern" href={wissen('', sp)}>{T.wissen}</a><a class="knopf" href={kontakt}>{T.knopf}</a></nav>
+</details>
+<nav class="nav breit" aria-label={T.menue}>{menue.map(m => <a href={m.h} class:list={{ hier: m.hier }}>{m.t}</a>)}<a class="extern" href={wissen('', sp)}>{T.wissen}</a><a class="knopf" href={kontakt}>{T.knopf}</a></nav>
+<a class="sprache" href={gegen} lang={andere} hreflang={andere}>{wechsel}</a>
+</div>
+</header>
+<main id="haupt">
+<slot />
+</main>
+<footer class="fuss">
+<div class="fuss-in">
+<div class="fuss-marke"><img src="/logo.svg" alt="" width="15" height="32"><span>{name}, Tsa Lung &amp; Tog Chöd in Waldburg</span></div>
+<span>{T.fuss} <a href={wissen('', sp)}>tantrayana.de</a></span>
+<span class="fuss-re"><a href="/impressum/" hreflang="de">{T.impr}</a><a href="/datenschutz/" hreflang="de">{T.daten}</a><a href={gegen} lang={andere} hreflang={andere}>{wechsel}</a></span>
+</div>
+</footer>
+<script is:inline defer src="/seite.js"></script>
+</body>
+</html>

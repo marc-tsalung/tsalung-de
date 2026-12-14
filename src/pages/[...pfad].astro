@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { seiten, inhalt, pfad, type Sprache } from '../lib/seiten';
+import { fertig, vorschau, fragen } from '../lib/inhalt';
+export function getStaticPaths() {
+  const w: any[] = [];
+  for (const s of seiten) {
+    w.push({ params: { pfad: s.de || undefined }, props: { key_: s.key, sp: 'de' } });
+    if (s.en !== null) w.push({ params: { pfad: s.en ? 'en/' + s.en : 'en' }, props: { key_: s.key, sp: 'en' } });
+  }
+  return w;
+}
+const { key_, sp } = Astro.props as { key_: string; sp: Sprache };
+const i = inhalt(key_, sp);
+const titel = seiten.find(s => s.key === key_)!.titel.en;
+const html = i && await fertig(i.html, sp);
+const og = i ? await vorschau(i.html) : undefined;
+const faq = i && ['tsalung', 'togchoed'].includes(key_) ? fragen(html!) : undefined;
+---
+{i ? <Layout title={i.title} description={i.description} key_={key_} sp={sp} og={og} faq={faq}><Fragment set:html={html} /></Layout>
+: <Layout title={`${titel} – tsalung.de`} key_={key_} sp={sp} offen>
+<div class="hinweis">
+<h1 class="big">{titel}</h1>
+<p>The English translation of this page is in progress.</p>
+<p><a href={pfad(key_, 'de')} hreflang="de">Read this page in German</a></p>
+</div></Layout>}

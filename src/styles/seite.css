@@ -62,7 +62,7 @@ strong { font-weight: 700; }
   line-height: 0.92;
   text-wrap: balance;
 }
-.h2 { font-size: clamp(38px, 5.2vw, 66px); }
+.h2 { font-size: clamp(min(38px, 11.6vw), 5.2vw, 66px); }
 .h3 { font-size: clamp(28px, 3vw, 38px); line-height: 1; }
 .dach { font-size: 17px; line-height: 1.4; font-weight: 700; letter-spacing: 0.01em; }
 .lead { font-size: clamp(19px, 1.7vw, 21px); line-height: 1.55; max-width: 36em; }
@@ -155,7 +155,22 @@ strong { font-weight: 700; }
   .menue-knopf { padding: 0 12px; gap: 8px; }
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 359px) {
+  .kopf-innen > .marke { gap: 8px; }
+  .kopf-innen > .marke img { width: 28px; height: 28px; }
+  .kopf-innen > .marke span { font-size: 15px; }
+  .menue-knopf { padding: 0 10px; }
+}
+
+/* Menü in kleineren Computerfenstern enger, damit es einzeilig bleibt */
+@media (min-width: 1140px) and (max-width: 1319px) {
+  .kopf-innen { gap: 16px; }
+  .marke span { font-size: 19px; }
+  .nav { gap: 6px 12px; font-size: 15px; }
+  .nav .pille { padding: 0 12px; }
+  .nav .knopf { padding: 0 14px; font-size: 15px; }
+}
+@media (max-width: 1139px) {
   .js .menue-knopf { display: inline-flex; }
   .js .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 12px; border-top: 1px solid #3a3b3f; }
   .js .kopf.offen .nav { display: flex; }
@@ -187,7 +202,7 @@ strong { font-weight: 700; }
 .spruch span { display: block; white-space: pre-line; transition: opacity .45s ease; }
 .spruch .b { color: var(--orange); }
 .spruch.weg span { opacity: 0; }
-.steuerung { display: flex; align-items: center; gap: 10px; margin: -8px 0 -4px; }
+.steuerung { display: flex; align-items: center; gap: 10px; margin: 10px 0 -4px; }
 .steuerung[hidden] { display: none; }
 .punkte { display: flex; gap: 2px; }
 .pfeil { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(237,234,228,.55); background: none; color: var(--hell); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color .2s, color .2s; }
@@ -195,6 +210,7 @@ strong { font-weight: 700; }
 .pause { width: 44px; height: 44px; flex: none; padding: 0; border: 0; background: none; color: var(--hell); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .pause:hover { color: var(--orange-hell); }
 @media (max-width: 479px) { .steuerung { gap: 6px; } .steuerung .punkte button { width: 30px; padding: 0 4px; } }
+@media (max-width: 339px) { .steuerung .punkte button { width: 24px; padding: 0 3px; } }
 .punkte button { width: 40px; height: 44px; padding: 0 6px; background: none; border: 0; cursor: pointer; display: flex; align-items: center; }
 .punkte button span { display: block; width: 100%; height: 3px; background: #6a6b6f; transition: background-color .2s; }
 .punkte button:hover span { background: var(--grau); }
@@ -206,7 +222,7 @@ strong { font-weight: 700; }
 .seitenkopf .bild { position: relative; min-height: 360px; margin: 0; }
 .seitenkopf .bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .seitenkopf .titel { font-size: clamp(54px, 8vw, 120px); line-height: 0.86; }
-.seitenkopf .titel.lang { font-size: clamp(46px, 5.8vw, 86px); line-height: 0.9; }
+.seitenkopf .titel.lang { font-size: clamp(min(46px, 12.1vw), 5.8vw, 86px); line-height: 0.9; }
 @media (min-width: 900px) {
   .seitenkopf { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); min-height: min(84svh, 860px); }
   .seitenkopf .text-seite { padding-left: max(var(--rand), calc((100vw - var(--breite)) / 2)); padding-right: 56px; }

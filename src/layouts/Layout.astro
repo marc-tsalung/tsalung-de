@@ -7,7 +7,7 @@ import { pfad, seiten, inhalt, wissen, type Sprache } from '../lib/seiten';
 interface Props { title: string; description?: string; key_: string; sp: Sprache; offen?: boolean; kurse?: object[] }
 const { title, description, key_, sp, offen = false, kurse } = Astro.props;
 const T = {
-  de: { leiste: 'Kurse ab 1. Februar 2027 · Vorgespräch schon jetzt', kurse: 'Kurse', ueber: 'Über mich', wissen: 'Wissen auf tantrayana.de', knopf: 'Vorgespräch anfragen', menue: 'Menü', haupt: 'Hauptmenü', weitere: 'Weitere Links', zum: 'Zum Inhalt', impr: 'Impressum', daten: 'Datenschutz', og: 'Der Nilgiri bei Marpha, Nepal, mit Wolkenfahne unter klarem blauem Himmel', was: 'Kurse in Tsa Lung und Tog Chöd aus der tibetischen Tradition, einzeln oder zu zweit, in Waldburg bei Ravensburg.' },
+  de: { leiste: 'Kurse ab 1. Februar 2027 · Preise und Ablauf', kurse: 'Kurse', ueber: 'Über mich', wissen: 'Wissen auf tantrayana.de', knopf: 'Vorgespräch anfragen', menue: 'Menü', haupt: 'Hauptmenü', weitere: 'Weitere Links', zum: 'Zum Inhalt', impr: 'Impressum', daten: 'Datenschutz', og: 'Der Nilgiri bei Marpha, Nepal, mit Wolkenfahne unter klarem blauem Himmel', was: 'Kurse in Tsa Lung und Tog Chöd aus der tibetischen Tradition, einzeln oder zu zweit, in Waldburg bei Ravensburg.' },
   en: { leiste: 'Classes from February 1, 2027', kurse: 'Classes', ueber: 'About me', wissen: 'Buddhism on tantrayana.de', knopf: 'Get in touch', menue: 'Menu', haupt: 'Main menu', weitere: 'More links', zum: 'Skip to content', impr: 'Legal notice (German)', daten: 'Privacy policy (German)', og: 'Mount Nilgiri near Marpha, Nepal, with a cloud plume under a clear blue sky', was: 'Tsa Lung and Tog Chöd classes from the Tibetan tradition, one-to-one or for two, in Waldburg near Ravensburg, Germany.' },
 }[sp];
 const andere: Sprache = sp === 'de' ? 'en' : 'de';
@@ -59,7 +59,7 @@ const ld = key_ === 'start' && !offen ? { '@context': 'https://schema.org', '@ty
 </head>
 <body>
 <a class="sprung" href="#inhalt">{T.zum}</a>
-<a class="leiste" href={kontakt}>{T.leiste}</a>
+<a class="leiste" href={key_ === 'kurse' && voll ? '#preise' : pfad('kurse', sp)}>{T.leiste}</a>
 <header class="kopf">
 <div class="kopf-innen">
 <a class="marke" href={pfad('start', sp)}><img src="/favicon.svg" alt="" width="40" height="40"><span>Tsa Lung · Tog Chöd</span></a>

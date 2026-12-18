@@ -357,6 +357,7 @@ a.karte:has(p.h3) { min-height: 200px; justify-content: flex-start; }
   .einrasten main > section { scroll-snap-align: start; scroll-snap-stop: always; min-height: 100svh; }
   .einrasten main > section.buehne,
   .einrasten main > section.seitenkopf { scroll-snap-align: none; min-height: calc(100svh - 124px); }
+  .einrasten .faq .frage { padding: 15px 0 16px; } /* damit die Fragen auf einen Bildschirm passen */
   .einrasten .fuss { scroll-snap-align: end; scroll-snap-stop: always; }
   /* Letzter Abschnitt und Fußzeile bilden zusammen einen Bildschirm. Passt beides, fallen die Rastpunkte zusammen;
      ist der Abschnitt höher (kleines Fenster), bleibt sein Anfang erreichbar. */

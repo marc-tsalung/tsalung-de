@@ -1,3 +1,3 @@
-npx astro preview
+npm run build && npx astro preview
 
 pause

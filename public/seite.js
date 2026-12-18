@@ -1,31 +1,114 @@
-// Menü schließen, sobald ein Sprungziel auf derselben Seite angeklickt wird
-document.querySelectorAll('.menue a').forEach(a => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
-
-// Startseite: wechselnde Sprüche (Start zufällig, dann der Reihe nach, alle 6 s), Pfeile und Punkte zum Blättern.
-const feld = document.querySelector('[data-sprueche]');
-if (feld) {
-  const spr = [...feld.querySelectorAll('.spruch')], punkte = [...document.querySelectorAll('.punkt')];
-  let pos = Math.floor(Math.random() * spr.length), uhr = null, haelt = false;
-  const zeige = () => { spr.forEach((s, i) => { s.hidden = i !== pos; }); punkte.forEach((p, i) => p.classList.toggle('an', i === pos)); };
-  // Wer am Gerät weniger Bewegung eingestellt hat, sieht keinen automatischen Wechsel. Mauszeiger auf dem Spruch hält an.
-  const bewegt = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const starte = () => { clearInterval(uhr); if (bewegt) uhr = setInterval(() => { if (!haelt && !feld.matches(':hover') && !document.hidden) { pos = (pos + 1) % spr.length; zeige(); } }, 6000); };
-  const geh = n => { pos = (n + spr.length) % spr.length; zeige(); starte(); };
-  document.querySelector('[data-zurueck]')?.addEventListener('click', () => geh(pos - 1));
-  document.querySelector('[data-vor]')?.addEventListener('click', () => geh(pos + 1));
-  document.querySelectorAll('[data-punkt]').forEach(k => k.addEventListener('click', () => geh(Number(k.dataset.punkt))));
-  zeige();
-  if (bewegt) {
-    // Knopf zum Anhalten, auch für Handy und Tastatur
-    const en = document.documentElement.lang === 'en', bild = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
-    const strich = document.querySelector('[data-punkte]'), knopf = document.createElement('button');
-    const male = () => { knopf.innerHTML = bild(haelt ? 'M7 4v16l13-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'); knopf.setAttribute('aria-label', haelt ? (en ? 'Resume slogans' : 'Sprüche weiterlaufen lassen') : (en ? 'Pause slogans' : 'Sprüche anhalten')); };
-    if (strich) { knopf.type = 'button'; knopf.className = 'pause'; male(); strich.append(knopf); knopf.addEventListener('click', () => { haelt = !haelt; male(); }); }
-    starte();
+/* tsalung.de – Menü auf dem Handy und wechselnde Sprüche auf der Startseite. */
+{
+  // Höhe der Fußzeile für das Einrasten: letzter Abschnitt + Fußzeile = ein Bildschirm
+  const fuss = document.querySelector('.fuss');
+  if (fuss) {
+    const miss = () => document.documentElement.style.setProperty('--fuss-h', fuss.offsetHeight + 'px');
+    miss();
+    window.addEventListener('resize', miss);
   }
 }
-const knoepfe = document.querySelectorAll('[data-wahl]');
-knoepfe.forEach(k => k.addEventListener('click', () => {
-  knoepfe.forEach(x => x.setAttribute('aria-pressed', String(x === k)));
-  document.querySelectorAll('[data-ergebnis]').forEach(e => { e.hidden = e.dataset.ergebnis !== k.dataset.wahl; });
-}));
+{
+  // Menü beim Scrollen nach unten ausblenden, beim Scrollen nach oben sofort wieder zeigen
+  const kopf = document.querySelector('.kopf');
+  const leiste = document.querySelector('.leiste');
+  if (kopf) {
+    let letzt = window.scrollY;
+    let wartet = false;
+    const pruefe = () => {
+      wartet = false;
+      const y = window.scrollY;
+      const grenze = (leiste ? leiste.offsetHeight : 0) + kopf.offsetHeight;
+      if (y <= grenze || kopf.classList.contains('offen') || kopf.contains(document.activeElement)) kopf.classList.remove('versteckt');
+      else if (y > letzt + 4) kopf.classList.add('versteckt');
+      else if (y < letzt - 4) kopf.classList.remove('versteckt');
+      letzt = y;
+    };
+    window.addEventListener('scroll', () => { if (!wartet) { wartet = true; requestAnimationFrame(pruefe); } }, { passive: true });
+    kopf.addEventListener('focusin', () => kopf.classList.remove('versteckt'));
+    if (window.scrollY > kopf.offsetHeight * 2) kopf.classList.add('versteckt');
+  }
+}
+{
+  const kopf = document.querySelector('.kopf');
+  const knopf = document.querySelector('.menue-knopf');
+  if (kopf && knopf) {
+    knopf.addEventListener('click', () => {
+      const offen = kopf.classList.toggle('offen');
+      knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && kopf.classList.contains('offen')) {
+        kopf.classList.remove('offen');
+        knopf.setAttribute('aria-expanded', 'false');
+        knopf.focus();
+      }
+    });
+  }
+
+  // Startseite: wechselnde Sprüche. Start zufällig, dann der Reihe nach alle 6 s.
+  // Pfeile und Striche zum Blättern, Knopf zum Anhalten. Maus oder Fokus auf der Bühne hält ebenfalls an.
+  const spruch = document.querySelector('.spruch');
+  const steuerung = document.querySelector('.steuerung');
+  const punkte = steuerung && steuerung.querySelector('.punkte');
+  if (spruch && punkte) {
+    const liste = [...document.querySelectorAll('.vorrat li')].map(li => [...li.querySelectorAll('span')].map(s => s.innerHTML));
+    const EN = document.documentElement.lang === 'en';
+    const T = EN ? { spruch: 'Saying ', von: ' of ', weiter: 'Resume sayings', halt: 'Pause sayings' }
+      : { spruch: 'Spruch ', von: ' von ', weiter: 'Sprüche weiterlaufen lassen', halt: 'Sprüche anhalten' };
+    const [a, b] = spruch.querySelectorAll('span');
+    const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pos = Math.floor(Math.random() * liste.length);
+    let uhr = null;
+    let haelt = false;   // vom Knopf angehalten
+    let ruht = false;    // Maus oder Fokus auf der Bühne
+
+    const knoepfe = liste.map((s, i) => {
+      const k = document.createElement('button');
+      k.type = 'button';
+      k.setAttribute('aria-label', T.spruch + (i + 1) + T.von + liste.length + ': ' + s.join(' ').replace(/<br>/g, ' '));
+      k.appendChild(document.createElement('span'));
+      k.addEventListener('click', () => geh(i));
+      punkte.appendChild(k);
+      return k;
+    });
+
+    const setze = i => {
+      a.innerHTML = liste[i][0];
+      b.innerHTML = liste[i][1];
+      knoepfe.forEach((k, j) => k.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    };
+    const zeige = (i, sofort) => {
+      pos = (i + liste.length) % liste.length;
+      if (sofort || ruhig) { spruch.setAttribute('aria-live', 'polite'); setze(pos); return; }
+      spruch.setAttribute('aria-live', 'off');
+      spruch.classList.add('weg');
+      setTimeout(() => { setze(pos); spruch.classList.remove('weg'); }, 450);
+    };
+    const stopp = () => { clearInterval(uhr); uhr = null; };
+    const start = () => { stopp(); if (!ruhig && !haelt && !ruht && !document.hidden) uhr = setInterval(() => zeige(pos + 1), 6000); };
+    const geh = i => { zeige(i, true); start(); };
+
+    steuerung.querySelector('[data-zurueck]').addEventListener('click', () => geh(pos - 1));
+    steuerung.querySelector('[data-vor]').addEventListener('click', () => geh(pos + 1));
+
+    const pause = steuerung.querySelector('[data-pause]');
+    const bild = d => '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>';
+    const male = () => {
+      pause.innerHTML = bild(haelt ? 'M7 4v16l13-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z');
+      pause.setAttribute('aria-label', haelt ? T.weiter : T.halt);
+    };
+    if (ruhig) pause.remove();
+    else { male(); pause.addEventListener('click', () => { haelt = !haelt; male(); start(); }); }
+
+    setze(pos);
+    steuerung.hidden = false;
+    const buehne = spruch.closest('section');
+    buehne.addEventListener('mouseenter', () => { ruht = true; stopp(); });
+    buehne.addEventListener('mouseleave', () => { ruht = false; start(); });
+    buehne.addEventListener('focusin', () => { ruht = true; stopp(); });
+    buehne.addEventListener('focusout', () => { ruht = false; start(); });
+    document.addEventListener('visibilitychange', start);
+    start();
+  }
+}

@@ -4,6 +4,7 @@
 // wenn jedes deutsche Textstück eine Übersetzung hat; ändert sich der deutsche Text, meldet das Skript die Stelle.
 import fs from 'node:fs';
 import { segmente, ersetzen, kurz } from './segmente.mjs';
+import { standSetzen } from './stand.mjs';
 const [datei, schalter, nur] = process.argv.slice(2);
 const seiten = JSON.parse(fs.readFileSync('src/lib/seiten.json', 'utf8')).filter(s => s.en !== null);
 const texte = { gemeinsam: new Map() }; let sek = 'gemeinsam', de = null;
@@ -26,7 +27,8 @@ for (const s of seiten) {
   }
   fs.mkdirSync('src/inhalt/en', { recursive: true });
   const html = ersetzen(j.html, x => { const { k, lang } = kurz(x); return lang(finde(k, s.key)); });
-  const fertig = html.replace(/(\d+) €(\*?)/g, '€$1$2').replace(/<\/span>“/g, '</span>”'); // Schlusszeichen nach farbigem Zitatteil
-  fs.writeFileSync(ziel, JSON.stringify({ title: finde(j.title, s.key), description: j.description && finde(j.description, s.key), html: fertig }, null, 1) + '\n');
+  const fertig = html.replace(/(\d+)[ \u00a0]€/g, '€$1').replace(/<\/span>“/g, '</span>”'); // Schlusszeichen nach farbigem Zitatteil
+  const seite = standSetzen({ title: finde(j.title, s.key), description: j.description && finde(j.description, s.key), stand: j.stand, html: fertig }, ziel, 'en');
+  fs.writeFileSync(ziel, JSON.stringify(seite, null, 1) + '\n');
   console.log(s.key, 'fertig');
 }

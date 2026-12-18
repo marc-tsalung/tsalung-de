@@ -2,8 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout title="Seite nicht gefunden – tsalung.de" key_="404" sp="de">
-<div class="hinweis">
-<h1 class="big">Diese Seite gibt es nicht.</h1>
-<p>Vielleicht hat sich die Adresse geändert. Weiter geht es auf der <a href="/">Startseite</a> oder bei den <a href="/kurse/">Kursen</a>. Wissen zum tibetischen Buddhismus findest du auf <a href="https://tantrayana.de/">tantrayana.de</a>.</p>
+<section class="dunkel" style="min-height: 70svh; display: flex; align-items: center">
+<div class="innen stapel">
+<p class="dach akzent">Seite nicht gefunden</p>
+<h1 class="gross" style="font-size: clamp(60px, 10vw, 140px); line-height: 0.86">Hier ist nichts.<br><span class="akzent">Nur Raum.</span></h1>
+<p class="lead">Diese Seite gibt es nicht oder nicht mehr. Vielleicht hilft dir einer dieser Wege weiter:</p>
+<div class="knoepfe"><a class="knopf" href="/">Zur Startseite</a><a class="knopf rand" href="/kurse/">Kurse und Preise</a><a class="mehr" href="/tsa-lung/">Tsa Lung</a><a class="mehr" href="/tog-choed/">Tog Chöd</a></div>
 <p lang="en">This page does not exist. <a href="/en/" hreflang="en">Go to the English start page</a>.</p>
-</div></Layout>
+</div></section></Layout>

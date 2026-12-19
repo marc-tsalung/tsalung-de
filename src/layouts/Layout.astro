@@ -7,8 +7,8 @@ import { pfad, seiten, inhalt, wissen, type Sprache } from '../lib/seiten';
 interface Props { title: string; description?: string; key_: string; sp: Sprache; offen?: boolean; kurse?: object[] }
 const { title, description, key_, sp, offen = false, kurse } = Astro.props;
 const T = {
-  de: { leiste: 'Kurse ab 1. Februar 2027 · Preise und Ablauf', kurse: 'Kurse', ueber: 'Über mich', wissen: 'Wissen auf tantrayana.de', knopf: 'Vorgespräch anfragen', menue: 'Menü', haupt: 'Hauptmenü', weitere: 'Weitere Links', zum: 'Zum Inhalt', impr: 'Impressum', daten: 'Datenschutz', og: 'Der Nilgiri bei Marpha, Nepal, mit Wolkenfahne unter klarem blauem Himmel', was: 'Kurse in Tsa Lung und Tog Chöd aus der tibetischen Tradition, einzeln oder zu zweit, in Waldburg bei Ravensburg.' },
-  en: { leiste: 'Classes from February 1, 2027 · Prices and details', kurse: 'Classes', ueber: 'About me', wissen: 'Buddhism on tantrayana.de', knopf: 'Get in touch', menue: 'Menu', haupt: 'Main menu', weitere: 'More links', zum: 'Skip to content', impr: 'Imprint (German)', daten: 'Privacy Policy (German)', og: 'Mount Nilgiri near Marpha, Nepal, with a cloud plume under a clear blue sky', was: 'Tsa Lung and Tog Chöd classes from the Tibetan tradition, one-on-one or in pairs, in Waldburg near Ravensburg, Germany.' },
+  de: { leiste: 'Kurse ab 1. Februar 2027 · Preise und Ablauf', kurse: 'Kurse', warum: 'Warum üben?', ueber: 'Über mich', wissen: 'Buddhismus auf tantrayana.de', menue: 'Menü', haupt: 'Hauptmenü', weitere: 'Weitere Links', zum: 'Zum Inhalt', impr: 'Impressum', daten: 'Datenschutz', og: 'Der Nilgiri bei Marpha, Nepal, mit Wolkenfahne unter klarem blauem Himmel', was: 'Kurse in Tsa Lung und Tog Chöd aus der tibetischen Tradition, einzeln oder zu zweit, in Waldburg bei Ravensburg.' },
+  en: { leiste: 'Classes from February 1, 2027 · Prices and details', kurse: 'Classes', warum: 'Why practice?', ueber: 'About me', wissen: 'Buddhism on tantrayana.de', menue: 'Menu', haupt: 'Main menu', weitere: 'More links', zum: 'Skip to content', impr: 'Imprint (German)', daten: 'Privacy Policy (German)', og: 'Mount Nilgiri near Marpha, Nepal, with a cloud plume under a clear blue sky', was: 'Tsa Lung and Tog Chöd classes from the Tibetan tradition, one-on-one or in pairs, in Waldburg near Ravensburg, Germany.' },
 }[sp];
 const andere: Sprache = sp === 'de' ? 'en' : 'de';
 const seite = seiten.find(s => s.key === key_);
@@ -21,9 +21,8 @@ const url = abs(Astro.url.pathname);
 const paar = seite && seite.en !== null && !!inhalt(key_, 'en') && !!inhalt(key_, 'de');
 const name = sp === 'en' ? 'Marc Kessler' : 'Marc Keßler';
 const voll = seite && seite.en !== null && !offen; // Inhaltsseite: hat #kontakt, Abschnitte rasten ein
-const kontakt = voll ? '#kontakt' : pfad('start', inhalt('start', sp) ? sp : 'de') + '#kontakt';
 const menue = [
-  { t: 'Tsa Lung', k: 'tsalung' }, { t: 'Tog Chöd', k: 'togchoed' }, { t: T.kurse, k: 'kurse' }, { t: T.ueber, k: 'ueber' },
+  { t: 'Tsa Lung', k: 'tsalung' }, { t: 'Tog Chöd', k: 'togchoed' }, { t: T.kurse, k: 'kurse' }, { t: T.warum, k: 'warum' }, { t: T.ueber, k: 'ueber' },
 ];
 const og = abs('/vorschau.jpg');
 const marc = { '@type': 'Person', name, url: abs(pfad('ueber', sp)) };
@@ -67,7 +66,6 @@ const ld = key_ === 'start' && !offen ? { '@context': 'https://schema.org', '@ty
 <nav class="nav" id="menue" aria-label={T.haupt}>
 {menue.map(m => <a class="seite" href={pfad(m.k, sp)} aria-current={m.k === key_ ? 'page' : undefined}>{m.t}</a>)}
 <a class="pille extern" href={wissen('', sp)} target="_blank" rel="noopener">{T.wissen}</a>
-<a class="knopf" href={kontakt}>{T.knopf}</a>
 <a class="sprache" href={gegen} lang={andere} hreflang={andere}>{wechsel}</a>
 </nav>
 </div>

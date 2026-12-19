@@ -143,7 +143,6 @@ strong { font-weight: 700; }
 .nav a.seite[aria-current="page"] { border-bottom-color: var(--orange); }
 .nav .pille { padding: 0 16px; border: 1px solid #8a857d; border-radius: 999px; white-space: nowrap; }
 .nav .pille:hover { border-color: var(--hell); }
-.nav .knopf { min-height: 44px; padding: 0 18px; font-size: 16px; }
 .nav .sprache { color: var(--grau); font-weight: 500; }
 .nav .sprache:hover { color: var(--hell); }
 @media (max-width: 479px) {
@@ -168,7 +167,6 @@ strong { font-weight: 700; }
   .marke span { font-size: 19px; }
   .nav { gap: 6px 12px; font-size: 15px; }
   .nav .pille { padding: 0 12px; }
-  .nav .knopf { padding: 0 14px; font-size: 15px; }
 }
 @media (max-width: 1139px) {
   .js .menue-knopf { display: inline-flex; }
@@ -176,7 +174,7 @@ strong { font-weight: 700; }
   .js .kopf.offen .nav { display: flex; }
   .js .nav a.seite { min-height: 52px; font-size: 20px; border-bottom: 1px solid #2a2b2f; }
   .js .nav a.seite[aria-current="page"] { color: var(--orange); border-bottom-color: #2a2b2f; }
-  .js .nav .pille, .js .nav .knopf { margin-top: 14px; justify-content: center; min-height: 52px; }
+  .js .nav .pille { margin-top: 14px; justify-content: center; min-height: 52px; }
   .js .nav .sprache { min-height: 52px; justify-content: center; }
 }
 
@@ -186,9 +184,16 @@ strong { font-weight: 700; }
 .buehne::before { content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(0deg, rgba(17,18,20,.88) 0%, rgba(17,18,20,.7) 50%, rgba(17,18,20,.62) 78%, rgba(17,18,20,.25) 100%); }
 @media (max-width: 899px) { .buehne h1 { color: var(--orange-hell); } }
+/* Handy: Ausschnitt ohne den großen Buddha, sonst läge die Schrift über seinem Gesicht (Warum üben) */
+@media (max-width: 599px) { .buehne.dunkler > img { object-position: 20% 62% !important; } }
 @media (min-width: 900px) {
   .buehne { align-items: center; }
   .buehne::before { background: linear-gradient(90deg, rgba(17,18,20,.62) 0%, rgba(17,18,20,.34) 45%, rgba(17,18,20,0) 72%); }
+}
+/* Helles Motiv hinter der Schrift: stärker abdunkeln */
+@media (min-width: 900px) {
+  .buehne.dunkler::before { background: linear-gradient(90deg, rgba(17,18,20,.84) 0%, rgba(17,18,20,.7) 38%, rgba(17,18,20,.12) 72%, rgba(17,18,20,0) 100%); }
+  .buehne.dunkler h1 { color: var(--orange-hell); }
 }
 .buehne .innen { padding-top: clamp(96px, 14vh, 160px); padding-bottom: clamp(56px, 9vh, 104px); }
 .buehne .innen > * { max-width: 680px; }
@@ -255,6 +260,8 @@ figcaption, .quelle { font-size: 13px; line-height: 1.5; }
 .ornament { display: flex; align-items: center; gap: 22px; width: 100%; max-width: 880px; }
 .ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: var(--rost); }
 .ornament img { width: 44px; height: 44px; }
+.ruhe .dach { margin-top: clamp(36px, 5vw, 56px); }
+.ruhe .dach + h2 { margin-top: 14px; }
 .ruhe h2 { margin: clamp(36px, 5vw, 56px) auto 0; max-width: 18em; }
 .ruhe .text { margin: 32px auto clamp(40px, 5vw, 56px); font-size: clamp(18px, 1.6vw, 20px); color: var(--neben); text-align: center; }
 
@@ -338,6 +345,7 @@ a.karte:has(p.h3) { min-height: 200px; justify-content: flex-start; }
 
 .gesundheit { font-size: 15px; line-height: 1.6; color: var(--neben); max-width: 46em; }
 .gesundheit strong { color: var(--tinte); }
+.orange .gesundheit { color: #2b1d15; }
 
 /* Abschluss "Fang an" */
 .abschluss .titel { font-size: clamp(60px, 9vw, 120px); line-height: 0.88; }

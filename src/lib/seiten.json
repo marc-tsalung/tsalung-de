@@ -3,6 +3,7 @@
  {"key":"tsalung","datei":"TsaLung","de":"tsa-lung","en":"tsa-lung","titel":{"de":"Tsa Lung","en":"Tsa Lung"}},
  {"key":"togchoed","datei":"TogChoed","de":"tog-choed","en":"tog-chod","titel":{"de":"Tog Chöd","en":"Tog Chöd"}},
  {"key":"kurse","datei":"Kurse","de":"kurse","en":"classes","titel":{"de":"Kurse","en":"Classes"}},
+ {"key":"warum","datei":"Warum","de":"warum-ueben","en":"why-practice","titel":{"de":"Warum üben?","en":"Why practice?"}},
  {"key":"ueber","datei":"UeberMich","de":"ueber-mich","en":"about","titel":{"de":"Über mich","en":"About me"}},
  {"key":"impressum","datei":"Impressum","de":"impressum","en":null,"titel":{"de":"Impressum","en":"Imprint"}},
  {"key":"datenschutz","datei":"Datenschutz","de":"datenschutz","en":null,"titel":{"de":"Datenschutz","en":"Privacy Policy"}}

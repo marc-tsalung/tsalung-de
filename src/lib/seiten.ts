@@ -6,7 +6,7 @@ const dateien = import.meta.glob<{ default: Inhalt }>('../inhalt/*/*.json', { ea
 export const inhalt = (key: string, sp: Sprache) => dateien[`../inhalt/${sp}/${key}.json`]?.default;
 
 // Adressen auf tantrayana.de: auf englischen Seiten die englische Fassung
-const WISSEN: Record<string, string> = { '': 'en/', 'tibetischer-buddhismus/': 'en/tibetan-buddhism/', 'energiekoerper/': 'en/energy-body/', 'gelebter-buddhismus/': 'en/lived-buddhism/', 'tsa-lung-und-tog-choed/': 'en/tsa-lung-and-tog-choed/', 'ueber-mich/': 'en/about/', 'tulku-lobsang-rinpoche/#die-sechs-yogas-von-naropa': 'en/tulku-lobsang-rinpoche/#die-sechs-yogas-von-naropa' };
+const WISSEN: Record<string, string> = { '': 'en/', 'tibetischer-buddhismus/': 'en/tibetan-buddhism/', 'energiekoerper/': 'en/energy-body/', 'gelebter-buddhismus/': 'en/lived-buddhism/', 'tsa-lung-und-tog-choed/': 'en/tsa-lung-and-tog-choed/', 'ueber-mich/': 'en/about/', 'dharma/#natur': 'en/dharma/#natur', 'tulku-lobsang-rinpoche/#die-sechs-yogas-von-naropa': 'en/tulku-lobsang-rinpoche/#die-sechs-yogas-von-naropa' };
 export const wissen = (pfad: string, sp: Sprache) => 'https://tantrayana.de/' + (sp === 'en' ? WISSEN[pfad] ?? pfad : pfad);
 
 // Einzige Zuordnung deutsch <-> englisch: seiten.json. Rechtstexte gibt es nur deutsch (en: null).

@@ -48,7 +48,7 @@ strong { font-weight: 700; }
 .orange :focus-visible { outline-color: var(--nacht); }
 
 .sprung {
-  position: absolute; left: 12px; top: -80px; z-index: 10;
+  position: absolute; left: 12px; top: -80px; z-index: 30;
   background: var(--hell); color: var(--nacht); padding: 12px 18px; font-weight: 700; text-decoration: none;
 }
 .sprung:focus { top: 12px; }
@@ -280,7 +280,7 @@ a.karte:has(p.h3) { min-height: 200px; justify-content: flex-start; }
 .preise { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 .preis { background: var(--weiss); padding: 28px; border-radius: 2px; display: flex; flex-direction: column; gap: 8px; }
 .preis .betrag { font-stretch: 75%; font-weight: 800; font-size: clamp(44px, 5vw, 56px); line-height: 1; }
-.preis .art { font-size: 19px; font-weight: 700; }
+.preis .art { font-size: 19px; font-weight: 700; line-height: 1.55; color: var(--neben); }
 .preis p { font-size: 16px; line-height: 1.55; color: var(--neben); }
 
 .preiszeile { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between; border-top: 1px solid currentColor; padding-top: 24px; }

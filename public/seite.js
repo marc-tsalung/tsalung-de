@@ -37,6 +37,14 @@
       const offen = kopf.classList.toggle('offen');
       knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
     });
+    // Verlässt der Tastaturfokus den Kopf, Menü schließen: Es würde sonst fokussierte Links verdecken.
+    // Nicht bei Maus und Finger: Die Seite rückt beim Schließen hoch, der Klick ginge ins Leere.
+    document.addEventListener('focusin', e => {
+      if (kopf.classList.contains('offen') && !kopf.contains(e.target) && e.target.matches(':focus-visible')) {
+        kopf.classList.remove('offen');
+        knopf.setAttribute('aria-expanded', 'false');
+      }
+    });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && kopf.classList.contains('offen')) {
         kopf.classList.remove('offen');
